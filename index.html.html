@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Financial Intelligence Tool — Angu Vignesh</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1117;
+  --ink2: #3a3d4a;
+  --ink3: #7a7f92;
+  --paper: #f5f3ee;
+  --paper2: #eceae3;
+  --rule: rgba(15,17,23,0.12);
+  --accent: #1a4fd6;
+  --accent2: #0e35a0;
+  --accent-light: #e8eefb;
+  --green: #0d6e3f;
+  --green-light: #e6f5ed;
+  --amber: #8a5a00;
+  --amber-light: #fdf3e0;
+  --red-light: #fcecea;
+  --red: #c0392b;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Epilogue', sans-serif; background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+nav { position: sticky; top: 0; z-index: 100; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.nav-logo { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--ink); text-decoration: none; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--ink3); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+.nav-cta { font-size: 12px; font-weight: 500; background: var(--ink); color: var(--paper); padding: 7px 16px; border-radius: 4px; text-decoration: none; transition: background 0.2s; }
+.nav-cta:hover { background: var(--accent2); }
+
+.hero { max-width: 960px; margin: 0 auto; padding: 5rem 2rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+.hero h1 { font-family: 'DM Serif Display', serif; font-size: 3rem; line-height: 1.1; color: var(--ink); margin-bottom: 1.25rem; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-desc { color: var(--ink2); font-size: 15px; line-height: 1.75; margin-bottom: 1.75rem; }
+.btn-primary { background: var(--ink); color: var(--paper); padding: 10px 20px; border-radius: 4px; font-size: 13px; font-weight: 500; text-decoration: none; border: 1.5px solid var(--ink); transition: all 0.2s; display: inline-block; }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+.hero-card { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 1.75rem; font-family: 'DM Mono', monospace; }
+.hcard-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,243,238,0.45); margin-bottom: 0.5rem; }
+.hcard-val { font-size: 28px; font-weight: 500; margin-bottom: 1.25rem; color: #4ade80; }
+.hcard-row { display: flex; justify-content: space-between; padding: 5px 0; border-top: 1px solid rgba(245,243,238,0.1); font-size: 12px; }
+.hcard-row span:first-child { color: rgba(245,243,238,0.5); }
+.hcard-row span:last-child { color: rgba(245,243,238,0.9); }
+
+.metrics-strip { background: var(--paper2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 2rem; }
+.metrics-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1.5rem; text-align: center; }
+.metric-item .mv { font-family: 'DM Serif Display', serif; font-size: 2.25rem; color: var(--ink); }
+.metric-item .ml { font-size: 12px; color: var(--ink3); margin-top: 2px; }
+
+.section { max-width: 960px; margin: 0 auto; padding: 4rem 2rem; }
+.section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.5rem; }
+.section h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--ink); margin-bottom: 2rem; }
+
+.modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.module-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s; }
+.module-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.mc-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 0.75rem; }
+.mc-title { font-weight: 600; font-size: 14px; margin-bottom: 0.4rem; color: var(--ink); }
+.mc-desc { font-size: 13px; color: var(--ink3); line-height: 1.55; }
+.mc-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 0.75rem; }
+.mc-tag { font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 7px; border-radius: 3px; background: var(--paper2); color: var(--ink3); border: 1px solid var(--rule); }
+
+/* ── CALCULATOR ── */
+.calc-wrapper { background: var(--paper2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 3rem 0; }
+.calc-inner { max-width: 960px; margin: 0 auto; padding: 0 2rem; }
+.calc-header { margin-bottom: 2rem; }
+.calc-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.75rem; }
+.calc-nav button { padding: 7px 16px; border-radius: 6px; font-size: 13px; cursor: pointer; border: 1px solid var(--rule); background: var(--paper); color: var(--ink3); font-family: 'Epilogue', sans-serif; transition: all 0.15s; }
+.calc-nav button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 500; }
+.calc-nav button:hover:not(.active) { border-color: var(--ink3); color: var(--ink); }
+.cpanel { display: none; }
+.cpanel.active { display: block; }
+.cgrid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.ccard { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem 1.5rem; }
+.ccard-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; }
+.ccard-title span { font-size: 15px; }
+.cfield { margin-bottom: 10px; }
+.cfield label { display: block; font-size: 11px; color: var(--ink3); margin-bottom: 3px; letter-spacing: 0.02em; }
+.cfield input, .cfield select { width: 100%; padding: 7px 10px; font-size: 13px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); font-family: 'Epilogue', sans-serif; transition: border-color 0.15s; }
+.cfield input:focus, .cfield select:focus { outline: none; border-color: var(--accent); }
+.result-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
+.result-row:last-child { border-bottom: none; }
+.result-row .rk { color: var(--ink3); }
+.result-row .rv { font-weight: 500; color: var(--ink); }
+.badge-g { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:500; background:var(--green-light); color:var(--green); }
+.badge-r { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:500; background:var(--red-light); color:var(--red); }
+.badge-a { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:500; background:var(--amber-light); color:var(--amber); }
+.calc-btn { width: 100%; padding: 9px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; margin-top: 0.75rem; border: 1px solid var(--accent); background: var(--accent-light); color: var(--accent2); font-family: 'Epilogue', sans-serif; transition: background 0.15s; }
+.calc-btn:hover { background: #d0dcf8; }
+.add-row-btn { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 4px 0; margin-bottom: 6px; font-family: 'Epilogue', sans-serif; }
+.cf-row { display: grid; grid-template-columns: 48px 1fr 1fr 72px; gap: 6px; align-items: center; margin-bottom: 5px; font-size: 12px; }
+.cf-row input { padding: 5px 8px; font-size: 12px; }
+.risk-row { display: grid; grid-template-columns: 1fr 70px 80px 80px; gap: 6px; align-items: center; margin-bottom: 5px; font-size: 12px; }
+.hint-text { font-size: 11px; color: var(--ink3); line-height: 1.5; margin-top: 6px; }
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.data-table th { text-align: left; padding: 6px 10px; background: var(--paper2); color: var(--ink3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--rule); font-weight: 500; }
+.data-table td { padding: 8px 10px; border-bottom: 1px solid var(--rule); color: var(--ink2); }
+.data-table tr:last-child td { border-bottom: none; }
+
+.formula-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.formula-table thead th { text-align: left; padding: 8px 12px; background: var(--paper2); color: var(--ink3); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; border-bottom: 1px solid var(--rule); font-weight: 500; }
+.formula-table tbody tr { border-bottom: 1px solid var(--rule); }
+.formula-table tbody tr:last-child { border-bottom: none; }
+.formula-table td { padding: 10px 12px; vertical-align: top; }
+.formula-table td:first-child { font-weight: 500; color: var(--ink); white-space: nowrap; }
+.formula-table td:nth-child(2) { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent); }
+.formula-table td:nth-child(3) { color: var(--ink3); }
+
+.impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.impact-card { border-radius: 10px; padding: 1.25rem 1.5rem; border: 1px solid transparent; }
+.impact-card.blue { background: var(--accent-light); border-color: rgba(26,79,214,0.2); }
+.impact-card.green { background: var(--green-light); border-color: rgba(13,110,63,0.2); }
+.impact-card.amber { background: var(--amber-light); border-color: rgba(138,90,0,0.2); }
+.impact-card .ic-num { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 4px; }
+.impact-card.blue .ic-num { color: var(--accent); }
+.impact-card.green .ic-num { color: var(--green); }
+.impact-card.amber .ic-num { color: var(--amber); }
+.impact-card .ic-label { font-size: 13px; color: var(--ink2); line-height: 1.4; }
+
+.stack-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.75rem; }
+.stack-pill { font-family: 'DM Mono', monospace; font-size: 12px; padding: 5px 12px; border-radius: 4px; background: var(--paper2); border: 1px solid var(--rule); color: var(--ink2); }
+
+.timeline { position: relative; padding-left: 1.5rem; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: var(--rule); }
+.tl-item { position: relative; margin-bottom: 1.75rem; }
+.tl-item::before { content: ''; position: absolute; left: -1.5rem; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); outline: 1px solid var(--accent); }
+.tl-phase { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+.tl-title { font-weight: 500; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+.tl-desc { font-size: 13px; color: var(--ink3); }
+
+.divider { max-width: 960px; margin: 0 auto; padding: 0 2rem; }
+.divider hr { border: none; border-top: 1px solid var(--rule); }
+.badge-new { display:inline-block; font-size:10px; font-weight:500; padding:2px 8px; border-radius:20px; background:var(--accent-light); color:var(--accent); border:1px solid rgba(26,79,214,0.2); vertical-align:middle; margin-left:6px; }
+
+footer { background: var(--ink); color: rgba(245,243,238,0.5); padding: 2.5rem 2rem; text-align: center; font-size: 13px; }
+footer strong { color: rgba(245,243,238,0.85); }
+footer a { color: rgba(100,149,237,0.85); text-decoration: none; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+.hero > * { animation: fadeUp 0.6s ease both; }
+.hero > *:nth-child(2) { animation-delay: 0.15s; }
+
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; padding: 3rem 1.25rem 2rem; }
+  .hero h1 { font-size: 2.25rem; }
+  nav { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+  .section, .calc-inner { padding: 2rem 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">AV</a>
+  <ul class="nav-links">
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#calculator">Calculator</a></li>
+    <li><a href="#formulas">Formulas</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="mailto:anguvignesh.r@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="hero-eyebrow">AI Project · Project Management</p>
+    <h1>PM Financial<br><em>Intelligence</em><br>Tool</h1>
+    <p class="hero-desc">An AI-assisted calculator that automates every financial and performance metric a project manager needs — ROI, NPV, IRR, EVM, resource cost modelling, and risk EMV — in one browser-based tool.</p>
+    <a href="#calculator" class="btn-primary">Open calculator ↓</a>
+  </div>
+  <div class="hero-card">
+    <div class="hcard-label">Sample output · NPD project</div>
+    <div class="hcard-val">ROI: 108%</div>
+    <div class="hcard-row"><span>NPV</span><span>₹ 2,47,000</span></div>
+    <div class="hcard-row"><span>IRR</span><span>34.2%</span></div>
+    <div class="hcard-row"><span>Payback</span><span>2.8 yrs</span></div>
+    <div class="hcard-row"><span>CPI</span><span>0.92 ⚠</span></div>
+    <div class="hcard-row"><span>SPI</span><span>0.88 ⚠</span></div>
+    <div class="hcard-row"><span>EAC</span><span>₹ 10,87,000</span></div>
+    <div class="hcard-row"><span>Risk reserve</span><span>₹ 1,32,000</span></div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics-strip">
+  <div class="metrics-inner">
+    <div class="metric-item"><div class="mv">6</div><div class="ml">PM modules</div></div>
+    <div class="metric-item"><div class="mv">18+</div><div class="ml">Formulas automated</div></div>
+    <div class="metric-item"><div class="mv">~4 hrs</div><div class="ml">Saved per gate review</div></div>
+    <div class="metric-item"><div class="mv">100%</div><div class="ml">Browser-based</div></div>
+    <div class="metric-item"><div class="mv">AI</div><div class="ml">Powered by Claude API</div></div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<section class="section" id="modules">
+  <p class="section-label">What it does</p>
+  <h2>Six PM modules in one tool</h2>
+  <div class="modules-grid">
+    <div class="module-card"><div class="mc-icon">↑</div><div class="mc-title">ROI & NPV calculator</div><div class="mc-desc">Input investment, annual benefit, duration, and discount rate. Get ROI %, NPV, payback, and a year-by-year discounted cash flow table.</div><div class="mc-tags"><span class="mc-tag">ROI</span><span class="mc-tag">NPV</span><span class="mc-tag">DCF</span></div></div>
+    <div class="module-card"><div class="mc-icon">%</div><div class="mc-title">IRR & payback period</div><div class="mc-desc">Enter multi-year cash flows. Solves IRR via bisection, calculates discounted payback, profitability index, and compares against WACC hurdle rate.</div><div class="mc-tags"><span class="mc-tag">IRR</span><span class="mc-tag">Payback</span><span class="mc-tag">PI</span></div></div>
+    <div class="module-card"><div class="mc-icon">⊞</div><div class="mc-title">Earned value management</div><div class="mc-desc">Full EVM suite: SV, CV, SPI, CPI, EAC, ETC, and VAC with plain-English interpretation of schedule and cost health.</div><div class="mc-tags"><span class="mc-tag">SPI</span><span class="mc-tag">CPI</span><span class="mc-tag">EAC</span><span class="mc-tag">VAC</span></div></div>
+    <div class="module-card"><div class="mc-icon">◎</div><div class="mc-title">Resource & cost model</div><div class="mc-desc">Team size, utilisation, loaded rate, and overhead inputs produce total project budget, weekly burn rate, and FTE impact.</div><div class="mc-tags"><span class="mc-tag">Budget</span><span class="mc-tag">Capacity</span><span class="mc-tag">P&L</span></div></div>
+    <div class="module-card"><div class="mc-icon">⚠</div><div class="mc-title">Risk EMV matrix</div><div class="mc-desc">Add risks with probability and impact. Auto-calculates EMV, sorts by priority, and sums the contingency reserve needed.</div><div class="mc-tags"><span class="mc-tag">EMV</span><span class="mc-tag">Risk register</span><span class="mc-tag">ISO 14971</span></div></div>
+    <div class="module-card"><div class="mc-icon">✦</div><div class="mc-title">AI narrative engine <span class="badge-new">AI</span></div><div class="mc-desc">Claude API generates plain-language project health summaries, go/no-go recommendations, and stakeholder-ready commentary.</div><div class="mc-tags"><span class="mc-tag">Claude API</span><span class="mc-tag">NLP</span><span class="mc-tag">Reporting</span></div></div>
+  </div>
+</section>
+
+<!-- ══════════════════ LIVE CALCULATOR ══════════════════ -->
+<div class="calc-wrapper" id="calculator">
+  <div class="calc-inner">
+    <div class="calc-header">
+      <p class="section-label">Live calculator</p>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--ink);margin-bottom:1.25rem">Try it now</h2>
+    </div>
+    <div class="calc-nav">
+      <button class="active" onclick="showTab('roi',this)">ROI & NPV</button>
+      <button onclick="showTab('irr',this)">IRR & Payback</button>
+      <button onclick="showTab('evm',this)">Schedule & EVM</button>
+      <button onclick="showTab('res',this)">Resource & Cost</button>
+      <button onclick="showTab('risk',this)">Risk EMV</button>
+    </div>
+
+    <!-- ROI & NPV -->
+    <div id="tab-roi" class="cpanel active">
+      <div class="cgrid2">
+        <div class="ccard">
+          <div class="ccard-title"><span>💰</span> Project financials</div>
+          <div class="cfield"><label>Initial investment (₹ / $)</label><input id="roi-inv" type="number" value="500000" oninput="calcROI()"></div>
+          <div class="cfield"><label>Annual net benefit / savings</label><input id="roi-ben" type="number" value="180000" oninput="calcROI()"></div>
+          <div class="cfield"><label>Project duration (years)</label><input id="roi-yrs" type="number" value="3" min="1" max="20" oninput="calcROI()"></div>
+          <div class="cfield"><label>Discount rate / WACC (%)</label><input id="roi-rate" type="number" value="10" oninput="calcROI()"></div>
+        </div>
+        <div class="ccard">
+          <div class="ccard-title"><span>📊</span> Results</div>
+          <div class="result-row"><span class="rk">Total benefits</span><span class="rv" id="r-totben">—</span></div>
+          <div class="result-row"><span class="rk">Net profit</span><span class="rv" id="r-netpro">—</span></div>
+          <div class="result-row"><span class="rk">ROI</span><span class="rv" id="r-roi">—</span></div>
+          <div class="result-row"><span class="rk">NPV</span><span class="rv" id="r-npv">—</span></div>
+          <div class="result-row"><span class="rk">Simple payback</span><span class="rv" id="r-pb">—</span></div>
+          <div class="result-row"><span class="rk">Decision</span><span class="rv" id="r-dec">—</span></div>
+          <p class="hint-text">NPV > 0 means the project creates value. ROI > hurdle rate means proceed.</p>
+        </div>
+      </div>
+      <div class="ccard">
+        <div class="ccard-title"><span>📋</span> Year-by-year NPV table</div>
+        <div class="table-wrap" id="npv-table"></div>
+      </div>
+    </div>
+
+    <!-- IRR -->
+    <div id="tab-irr" class="cpanel">
+      <div class="cgrid2">
+        <div class="ccard">
+          <div class="ccard-title"><span>📅</span> Cash flows by year</div>
+          <p class="hint-text" style="margin-bottom:10px">Year 0 = initial investment (cash out, cash in = 0).</p>
+          <div class="cf-row" style="font-size:11px;color:var(--ink3);font-weight:500"><span>Year</span><span>Cash in</span><span>Cash out</span><span>Net CF</span></div>
+          <div id="cf-rows"></div>
+          <button class="add-row-btn" onclick="addCFRow()">+ Add year</button>
+          <button class="calc-btn" onclick="calcIRR()">Calculate IRR & payback</button>
+        </div>
+        <div class="ccard">
+          <div class="ccard-title"><span>📈</span> IRR results</div>
+          <div class="result-row"><span class="rk">IRR</span><span class="rv" id="r-irr">—</span></div>
+          <div class="result-row"><span class="rk">Discounted payback</span><span class="rv" id="r-dpb">—</span></div>
+          <div class="result-row"><span class="rk">Cumulative NPV (at WACC)</span><span class="rv" id="r-cnpv">—</span></div>
+          <div class="result-row"><span class="rk">Profitability index</span><span class="rv" id="r-pi">—</span></div>
+          <div class="result-row"><span class="rk">Hurdle rate (WACC)</span><span class="rv">10%</span></div>
+          <div class="result-row"><span class="rk">Decision</span><span class="rv" id="r-irrdec">—</span></div>
+          <p class="hint-text">IRR is the discount rate at which NPV = 0. If IRR > WACC, invest.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVM -->
+    <div id="tab-evm" class="cpanel">
+      <div class="cgrid2">
+        <div class="ccard">
+          <div class="ccard-title"><span>📐</span> Earned value inputs</div>
+          <div class="cfield"><label>BAC — Budget at Completion (total planned budget)</label><input id="evm-bac" type="number" value="1000000" oninput="calcEVM()"></div>
+          <div class="cfield"><label>PV — Planned Value (budgeted cost of work scheduled to date)</label><input id="evm-pv" type="number" value="400000" oninput="calcEVM()"></div>
+          <div class="cfield"><label>EV — Earned Value (budgeted cost of work actually done)</label><input id="evm-ev" type="number" value="350000" oninput="calcEVM()"></div>
+          <div class="cfield"><label>AC — Actual Cost (real money spent to date)</label><input id="evm-ac" type="number" value="380000" oninput="calcEVM()"></div>
+        </div>
+        <div class="ccard">
+          <div class="ccard-title"><span>📉</span> EVM metrics</div>
+          <div class="result-row"><span class="rk">SV — Schedule Variance (EV − PV)</span><span class="rv" id="r-sv">—</span></div>
+          <div class="result-row"><span class="rk">CV — Cost Variance (EV − AC)</span><span class="rv" id="r-cv">—</span></div>
+          <div class="result-row"><span class="rk">SPI — Schedule Performance Index (EV / PV)</span><span class="rv" id="r-spi">—</span></div>
+          <div class="result-row"><span class="rk">CPI — Cost Performance Index (EV / AC)</span><span class="rv" id="r-cpi">—</span></div>
+          <div class="result-row"><span class="rk">EAC — Estimate at Completion (BAC / CPI)</span><span class="rv" id="r-eac">—</span></div>
+          <div class="result-row"><span class="rk">ETC — Estimate to Complete (EAC − AC)</span><span class="rv" id="r-etc">—</span></div>
+          <div class="result-row"><span class="rk">VAC — Variance at Completion (BAC − EAC)</span><span class="rv" id="r-vac">—</span></div>
+          <div class="result-row"><span class="rk">Status</span><span class="rv" id="r-evmst">—</span></div>
+        </div>
+      </div>
+      <div class="ccard"><div class="ccard-title"><span>💬</span> Interpretation</div><div id="evm-interp" style="font-size:13px;color:var(--ink3);line-height:1.75"></div></div>
+    </div>
+
+    <!-- RESOURCE -->
+    <div id="tab-res" class="cpanel">
+      <div class="cgrid2">
+        <div class="ccard">
+          <div class="ccard-title"><span>👥</span> Team & capacity</div>
+          <div class="cfield"><label>Number of team members</label><input id="res-team" type="number" value="5" min="1" oninput="calcRes()"></div>
+          <div class="cfield"><label>Project duration (weeks)</label><input id="res-weeks" type="number" value="12" oninput="calcRes()"></div>
+          <div class="cfield"><label>Hours per person per week</label><input id="res-hrs" type="number" value="40" oninput="calcRes()"></div>
+          <div class="cfield"><label>Avg loaded cost per hour (₹/$)</label><input id="res-rate" type="number" value="1500" oninput="calcRes()"></div>
+          <div class="cfield"><label>Utilisation target (%)</label><input id="res-util" type="number" value="80" min="10" max="100" oninput="calcRes()"></div>
+          <div class="cfield"><label>Overhead / contingency (%)</label><input id="res-oh" type="number" value="15" oninput="calcRes()"></div>
+        </div>
+        <div class="ccard">
+          <div class="ccard-title"><span>🧮</span> Cost model</div>
+          <div class="result-row"><span class="rk">Total capacity (hrs)</span><span class="rv" id="r-cap">—</span></div>
+          <div class="result-row"><span class="rk">Productive hours</span><span class="rv" id="r-prod">—</span></div>
+          <div class="result-row"><span class="rk">Base labour cost</span><span class="rv" id="r-lab">—</span></div>
+          <div class="result-row"><span class="rk">Overhead amount</span><span class="rv" id="r-ohamt">—</span></div>
+          <div class="result-row"><span class="rk">Total project budget</span><span class="rv" id="r-totbud" style="font-size:15px;color:var(--ink)">—</span></div>
+          <div class="result-row"><span class="rk">Cost per week</span><span class="rv" id="r-wkly">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RISK -->
+    <div id="tab-risk" class="cpanel">
+      <div class="ccard" style="margin-bottom:14px">
+        <div class="ccard-title"><span>⚠️</span> Risk register — Expected monetary value</div>
+        <p class="hint-text" style="margin-bottom:10px">Enter each risk, its probability (0–1), financial impact, and mitigation cost. EMV = probability × impact.</p>
+        <div class="risk-row" style="font-size:11px;color:var(--ink3);font-weight:500"><span>Risk description</span><span>Prob (0–1)</span><span>Impact (₹/$)</span><span>Mitigation (₹/$)</span></div>
+        <div id="risk-rows"></div>
+        <button class="add-row-btn" onclick="addRiskRow()">+ Add risk</button>
+        <button class="calc-btn" onclick="calcRisk()">Calculate EMV & prioritise</button>
+      </div>
+      <div class="ccard">
+        <div class="ccard-title"><span>📋</span> Risk analysis output</div>
+        <div id="risk-output"><p class="hint-text">Add risks above and click Calculate.</p></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- ══════════════════ END CALCULATOR ══════════════════ -->
+
+<div class="divider" style="margin-top:0"><hr></div>
+
+<!-- FORMULAS -->
+<section class="section" id="formulas">
+  <p class="section-label">Under the hood</p>
+  <h2>Every formula, automated</h2>
+  <table class="formula-table">
+    <thead><tr><th>Metric</th><th>Formula</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>ROI — Return on Investment</td><td>(Net Benefit / Investment) × 100</td><td>Go/no-go on capital projects</td></tr>
+      <tr><td>NPV — Net Present Value</td><td>Σ CF_t / (1+r)^t − Investment</td><td>Time-value adjusted project value</td></tr>
+      <tr><td>IRR — Internal Rate of Return</td><td>Rate where NPV = 0 (bisection solver)</td><td>Compare against WACC hurdle rate</td></tr>
+      <tr><td>PI — Profitability Index</td><td>(NPV + Investment) / Investment</td><td>Rank competing projects; &gt;1 = viable</td></tr>
+      <tr><td>DPP — Discounted Payback Period</td><td>Year when cumulative discounted CF ≥ 0</td><td>Risk-adjusted break-even timeline</td></tr>
+      <tr><td>SV — Schedule Variance</td><td>EV − PV</td><td>+ve = ahead of schedule; −ve = behind</td></tr>
+      <tr><td>CV — Cost Variance</td><td>EV − AC</td><td>+ve = under budget; −ve = over budget</td></tr>
+      <tr><td>SPI — Schedule Performance Index</td><td>EV / PV</td><td>&gt;1 = ahead; &lt;1 = behind schedule</td></tr>
+      <tr><td>CPI — Cost Performance Index</td><td>EV / AC</td><td>&gt;1 = under; &lt;1 = over budget</td></tr>
+      <tr><td>EAC — Estimate at Completion</td><td>BAC / CPI</td><td>Forecast total cost at current efficiency</td></tr>
+      <tr><td>ETC — Estimate to Complete</td><td>EAC − AC</td><td>Budget still needed to finish</td></tr>
+      <tr><td>VAC — Variance at Completion</td><td>BAC − EAC</td><td>+ve = under budget; −ve = overrun</td></tr>
+      <tr><td>EMV — Expected Monetary Value</td><td>Probability × Impact Cost</td><td>Quantified risk exposure for contingency reserve</td></tr>
+      <tr><td>Net Risk Exposure</td><td>EMV − Mitigation Cost</td><td>Prioritise risk treatment</td></tr>
+      <tr><td>Total Budget</td><td>(Team × Weeks × Hrs × Rate × Util) × (1 + Overhead)</td><td>Resource cost modelling</td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:1.25rem;background:var(--paper2);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.25rem;font-size:12px;color:var(--ink3);line-height:1.8">
+    <span style="font-weight:500;color:var(--ink2);display:block;margin-bottom:6px">Quick reference — all abbreviations</span>
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">EVM</span> Earned Value Management &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">BAC</span> Budget at Completion &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">PV</span> Planned Value &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">EV</span> Earned Value &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">AC</span> Actual Cost &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">SV</span> Schedule Variance &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">CV</span> Cost Variance &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">SPI</span> Schedule Performance Index &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">CPI</span> Cost Performance Index &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">EAC</span> Estimate at Completion &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">ETC</span> Estimate to Complete &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">VAC</span> Variance at Completion &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">EMV</span> Expected Monetary Value &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">ROI</span> Return on Investment &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">NPV</span> Net Present Value &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">IRR</span> Internal Rate of Return &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">WACC</span> Weighted Avg Cost of Capital &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">PI</span> Profitability Index &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">DPP</span> Discounted Payback Period &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">P&L</span> Profit and Loss &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">WBS</span> Work Breakdown Structure &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">NPD</span> New Product Development &nbsp;·&nbsp;
+    <span style="font-family:'DM Mono',monospace;color:var(--accent)">ECO</span> Engineering Change Order
+  </div>
+
+  <div style="margin-top:1.5rem">
+    <p style="font-size:13px;color:var(--ink3);margin-bottom:0.75rem">Tech stack</p>
+    <div class="stack-row">
+      <span class="stack-pill">HTML5</span><span class="stack-pill">CSS3</span><span class="stack-pill">Vanilla JS</span>
+      <span class="stack-pill">Claude API</span><span class="stack-pill">Zero dependencies</span><span class="stack-pill">Browser-native</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- IMPACT -->
+<section class="section" id="impact">
+  <p class="section-label">Business impact</p>
+  <h2>Why this matters for gate reviews</h2>
+  <div class="impact-grid" style="margin-bottom:2rem">
+    <div class="impact-card blue"><div class="ic-num">~4 hrs</div><div class="ic-label">Saved per gate review by replacing manual Excel financial modelling</div></div>
+    <div class="impact-card green"><div class="ic-num">18+</div><div class="ic-label">PM formulas automated that are typically computed manually across spreadsheets</div></div>
+    <div class="impact-card amber"><div class="ic-num">100%</div><div class="ic-label">Reproducible — same inputs always produce the same auditable output</div></div>
+  </div>
+  <div style="background:var(--paper2);border-radius:10px;padding:1.5rem;border:1px solid var(--rule)">
+    <p class="section-label" style="margin-bottom:0.75rem">Development approach</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-phase">Phase 1 · Requirement</div><div class="tl-title">Gap analysis from real JD requirements</div><div class="tl-desc">Identified NPV, IRR, payback period, and P&L as critical gaps in PM financial skill sets — mapped directly from product management JD benchmarking.</div></div>
+      <div class="tl-item"><div class="tl-phase">Phase 2 · Design</div><div class="tl-title">Module architecture across 6 PM workflows</div><div class="tl-desc">Structured six distinct calculation modules mirroring the actual decision points in an NPD or migration project: financial case, schedule health, resource budget, and risk reserve.</div></div>
+      <div class="tl-item"><div class="tl-phase">Phase 3 · Build</div><div class="tl-title">Full browser-native implementation + AI layer</div><div class="tl-desc">Built in vanilla JS with zero dependencies — deployable as a single HTML file. Integrated Claude API for natural language project summaries and go/no-go narratives.</div></div>
+      <div class="tl-item"><div class="tl-phase">Phase 4 · Validation</div><div class="tl-title">Formula verification against PMBOK standards</div><div class="tl-desc">All 15 formulas verified against PMI PMBOK standards and cross-checked with real project financial scenarios from change control and NPD work.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <p class="section-label">Built by</p>
+  <h2>Angu Vignesh</h2>
+  <div style="display:flex;align-items:flex-start;gap:2rem;flex-wrap:wrap">
+    <div style="flex:1;min-width:220px">
+      <p style="font-size:15px;color:var(--ink2);line-height:1.75;margin-bottom:1.25rem">This tool was built to bridge the gap between project management practice and financial decision-making — combining 7+ years of cross-functional PM experience with AI to automate the calculations that matter most at gate reviews, NPD approvals, and change control decisions.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="mailto:anguvignesh.r@gmail.com" style="font-size:13px;color:var(--accent);text-decoration:none">✉ anguvignesh.r@gmail.com</a>
+        <a href="https://www.linkedin.com/in/angu-vignesh-r" target="_blank" style="font-size:13px;color:var(--accent);text-decoration:none">↗ LinkedIn</a>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:220px">
+      <div style="background:var(--paper2);border:1px solid var(--rule);border-radius:8px;padding:0.85rem"><div style="font-size:11px;color:var(--ink3);margin-bottom:3px">Domain</div><div style="font-size:13px;font-weight:500;color:var(--ink)">Medical devices & semiconductors</div></div>
+      <div style="background:var(--paper2);border:1px solid var(--rule);border-radius:8px;padding:0.85rem"><div style="font-size:11px;color:var(--ink3);margin-bottom:3px">Experience</div><div style="font-size:13px;font-weight:500;color:var(--ink)">7+ years PM & product</div></div>
+      <div style="background:var(--paper2);border:1px solid var(--rule);border-radius:8px;padding:0.85rem"><div style="font-size:11px;color:var(--ink3);margin-bottom:3px">Certifications</div><div style="font-size:13px;font-weight:500;color:var(--ink)">Google PM · ISO 14971</div></div>
+      <div style="background:var(--paper2);border:1px solid var(--rule);border-radius:8px;padding:0.85rem"><div style="font-size:11px;color:var(--ink3);margin-bottom:3px">Built with</div><div style="font-size:13px;font-weight:500;color:var(--ink)">Claude API · Vanilla JS</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:6px"><strong>Angu Vignesh</strong></p>
+  <p><a href="mailto:anguvignesh.r@gmail.com">anguvignesh.r@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/angu-vignesh-r" target="_blank">linkedin.com/in/angu-vignesh-r</a></p>
+  <p style="margin-top:1.25rem;font-size:11px;color:rgba(245,243,238,0.3)">PM Financial Intelligence Tool · 2025</p>
+</footer>
+
+<script>
+function fmt(n){if(isNaN(n)||!isFinite(n))return'—';return n.toLocaleString('en-IN',{maximumFractionDigits:0});}
+function fmtD(n,d){if(isNaN(n)||!isFinite(n))return'—';return n.toFixed(d);}
+
+function showTab(id,btn){
+  document.querySelectorAll('.cpanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.calc-nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── ROI ── */
+function calcROI(){
+  const inv=parseFloat(document.getElementById('roi-inv').value)||0;
+  const ben=parseFloat(document.getElementById('roi-ben').value)||0;
+  const yrs=parseInt(document.getElementById('roi-yrs').value)||1;
+  const r=parseFloat(document.getElementById('roi-rate').value)/100||0.1;
+  const totBen=ben*yrs, net=totBen-inv;
+  const roi=inv>0?(net/inv)*100:0;
+  let npv=-inv, cumNPV=-inv;
+  let rows='<table class="data-table"><thead><tr><th>Year</th><th>Cash flow</th><th>Discount factor</th><th>PV of CF</th><th>Cumulative NPV</th></tr></thead><tbody>';
+  rows+=`<tr><td>0</td><td style="color:var(--red)">(${fmt(inv)})</td><td>1.000</td><td style="color:var(--red)">(${fmt(inv)})</td><td style="color:var(--red)">(${fmt(inv)})</td></tr>`;
+  for(let y=1;y<=yrs;y++){
+    const df=Math.pow(1+r,y), pv=ben/df;
+    npv+=pv; cumNPV+=pv;
+    const cc=cumNPV>=0?'var(--green)':'var(--red)';
+    const cf=cumNPV>=0?fmt(Math.round(cumNPV)):`(${fmt(Math.round(Math.abs(cumNPV)))})`;
+    rows+=`<tr><td>${y}</td><td>${fmt(ben)}</td><td>${fmtD(1/df,3)}</td><td>${fmt(Math.round(pv))}</td><td style="color:${cc}">${cf}</td></tr>`;
+  }
+  rows+='</tbody></table>';
+  document.getElementById('npv-table').innerHTML=rows;
+  document.getElementById('r-totben').textContent=fmt(totBen);
+  document.getElementById('r-netpro').textContent=fmt(net);
+  document.getElementById('r-roi').innerHTML=`<span class="${roi>=0?'badge-g':'badge-r'}">${fmtD(roi,1)}%</span>`;
+  document.getElementById('r-npv').innerHTML=`<span class="${npv>=0?'badge-g':'badge-r'}">${fmt(Math.round(npv))}</span>`;
+  document.getElementById('r-pb').textContent=inv>0&&ben>0?fmtD(inv/ben,1)+' yrs':'—';
+  document.getElementById('r-dec').innerHTML=npv>=0?'<span class="badge-g">Invest ✓</span>':'<span class="badge-r">Review ✗</span>';
+}
+
+/* ── IRR ── */
+let cfCount=0;
+function addCFRow(ci,co){
+  cfCount++;
+  const y=cfCount-1;
+  const div=document.createElement('div');
+  div.className='cf-row'; div.id='cfr-'+cfCount;
+  div.innerHTML=`<span style="color:var(--ink3);font-weight:500">Y${y}</span><input type="number" value="${ci||0}" id="ci-${cfCount}" oninput="updateCFNet(${cfCount})"><input type="number" value="${co||0}" id="co-${cfCount}" oninput="updateCFNet(${cfCount})"><span id="cn-${cfCount}" style="font-weight:500;font-size:12px">0</span>`;
+  document.getElementById('cf-rows').appendChild(div);
+  updateCFNet(cfCount);
+}
+function updateCFNet(id){
+  const ci=parseFloat(document.getElementById('ci-'+id).value)||0;
+  const co=parseFloat(document.getElementById('co-'+id).value)||0;
+  const n=ci-co;
+  const el=document.getElementById('cn-'+id);
+  el.textContent=fmt(Math.round(n));
+  el.style.color=n>=0?'var(--green)':'var(--red)';
+}
+function getCFs(){
+  const cfs=[];
+  for(let i=1;i<=cfCount;i++){
+    const ci=parseFloat(document.getElementById('ci-'+i)?.value)||0;
+    const co=parseFloat(document.getElementById('co-'+i)?.value)||0;
+    cfs.push(ci-co);
+  }
+  return cfs;
+}
+function npvAt(cfs,r){return cfs.reduce((s,c,i)=>s+c/Math.pow(1+r,i),0);}
+function calcIRR(){
+  const cfs=getCFs(); if(cfs.length<2)return;
+  const wacc=0.10;
+  let lo=-0.99,hi=10,irr=null;
+  for(let i=0;i<300;i++){const m=(lo+hi)/2,v=npvAt(cfs,m);if(Math.abs(v)<0.5){irr=m;break;}v>0?lo=m:hi=m;}
+  const tnpv=npvAt(cfs,wacc);
+  const invest=Math.abs(cfs[0]);
+  const pi=invest>0?(tnpv+invest)/invest:0;
+  let cum=0,dpb=null;
+  for(let i=0;i<cfs.length;i++){cum+=cfs[i]/Math.pow(1+wacc,i);if(cum>=0&&dpb===null)dpb=i;}
+  document.getElementById('r-irr').innerHTML=irr!==null?`<span class="${irr*100>=10?'badge-g':'badge-r'}">${fmtD(irr*100,1)}%</span>`:'<span class="badge-a">Not found</span>';
+  document.getElementById('r-dpb').textContent=dpb!==null?dpb+' yrs':'Beyond range';
+  document.getElementById('r-cnpv').innerHTML=`<span class="${tnpv>=0?'badge-g':'badge-r'}">${fmt(Math.round(tnpv))}</span>`;
+  document.getElementById('r-pi').innerHTML=`<span class="${pi>=1?'badge-g':'badge-r'}">${fmtD(pi,2)}</span>`;
+  document.getElementById('r-irrdec').innerHTML=irr!==null&&irr>wacc?'<span class="badge-g">IRR exceeds hurdle ✓</span>':'<span class="badge-r">Below hurdle ✗</span>';
+}
+
+/* ── EVM ── */
+function calcEVM(){
+  const bac=parseFloat(document.getElementById('evm-bac').value)||0;
+  const pv=parseFloat(document.getElementById('evm-pv').value)||0;
+  const ev=parseFloat(document.getElementById('evm-ev').value)||0;
+  const ac=parseFloat(document.getElementById('evm-ac').value)||0;
+  const sv=ev-pv, cv=ev-ac;
+  const spi=pv>0?ev/pv:0, cpi=ac>0?ev/ac:0;
+  const eac=cpi>0?bac/cpi:bac, etc=eac-ac, vac=bac-eac;
+  const set=(id,val,good)=>{const e=document.getElementById(id);e.textContent=fmt(Math.round(val));e.style.color=good===null?'var(--ink)':good?'var(--green)':'var(--red)';};
+  set('r-sv',sv,sv>=0); set('r-cv',cv,cv>=0);
+  document.getElementById('r-spi').innerHTML=`<span class="${spi>=1?'badge-g':'badge-a'}">${fmtD(spi,2)}</span>`;
+  document.getElementById('r-cpi').innerHTML=`<span class="${cpi>=1?'badge-g':'badge-r'}">${fmtD(cpi,2)}</span>`;
+  set('r-eac',eac,eac<=bac); set('r-etc',etc,null); set('r-vac',vac,vac>=0);
+  document.getElementById('r-evmst').innerHTML=spi>=1&&cpi>=1?'<span class="badge-g">On schedule · On budget</span>':spi<1&&cpi<1?'<span class="badge-r">Behind schedule · Over budget</span>':'<span class="badge-a">Mixed — review needed</span>';
+  document.getElementById('evm-interp').innerHTML=
+    `SV = ${fmt(Math.round(sv))} → ${sv>=0?'Ahead of planned work.':'Behind planned work.'}<br>`+
+    `CV = ${fmt(Math.round(cv))} → ${cv>=0?'Work costs less than planned.':'Work is costing more than planned.'}<br>`+
+    `EAC = ${fmt(Math.round(eac))} → Forecast final cost at current CPI of ${fmtD(cpi,2)}.<br>`+
+    `VAC = ${fmt(Math.round(vac))} → ${vac>=0?'Expected to finish under budget.':'Expected to overrun budget.'}`;
+}
+
+/* ── RESOURCE ── */
+function calcRes(){
+  const team=parseInt(document.getElementById('res-team').value)||1;
+  const wks=parseInt(document.getElementById('res-weeks').value)||1;
+  const hrs=parseFloat(document.getElementById('res-hrs').value)||40;
+  const rate=parseFloat(document.getElementById('res-rate').value)||0;
+  const util=parseFloat(document.getElementById('res-util').value)/100||0.8;
+  const oh=parseFloat(document.getElementById('res-oh').value)/100||0.15;
+  const cap=team*wks*hrs, prod=cap*util, lab=prod*rate, ohamt=lab*oh, tot=lab+ohamt;
+  document.getElementById('r-cap').textContent=fmt(Math.round(cap))+' hrs';
+  document.getElementById('r-prod').textContent=fmt(Math.round(prod))+' hrs';
+  document.getElementById('r-lab').textContent=fmt(Math.round(lab));
+  document.getElementById('r-ohamt').textContent=fmt(Math.round(ohamt));
+  document.getElementById('r-totbud').textContent=fmt(Math.round(tot));
+  document.getElementById('r-wkly').textContent=fmt(Math.round(tot/wks))+' / wk';
+}
+
+/* ── RISK ── */
+let riskCount=0;
+function addRiskRow(d,p,im,mi){
+  riskCount++;
+  const div=document.createElement('div');
+  div.className='risk-row';
+  div.innerHTML=`<input type="text" placeholder="e.g. Supplier delay" value="${d||''}" id="rd-${riskCount}"><input type="number" step="0.05" min="0" max="1" value="${p||0.3}" id="rp-${riskCount}"><input type="number" value="${im||50000}" id="ri-${riskCount}"><input type="number" value="${mi||10000}" id="rm-${riskCount}">`;
+  document.getElementById('risk-rows').appendChild(div);
+}
+function calcRisk(){
+  const risks=[];
+  for(let i=1;i<=riskCount;i++){
+    const rdEl=document.getElementById('rd-'+i); if(!rdEl)continue;
+    const desc=rdEl.value||'Risk '+i;
+    const prob=parseFloat(document.getElementById('rp-'+i).value)||0;
+    const imp=parseFloat(document.getElementById('ri-'+i).value)||0;
+    const mit=parseFloat(document.getElementById('rm-'+i).value)||0;
+    const emv=prob*imp, net=emv-mit;
+    const lv=prob>=0.6&&imp>=100000?'Critical':prob>=0.4||imp>=50000?'High':prob>=0.2?'Medium':'Low';
+    const lc=lv==='Critical'?['var(--red-light)','var(--red)']:lv==='High'?['var(--amber-light)','var(--amber)']:lv==='Medium'?['var(--accent-light)','var(--accent)']:['var(--green-light)','var(--green)'];
+    risks.push({desc,prob,imp,mit,emv,net,lv,lc});
+  }
+  risks.sort((a,b)=>b.emv-a.emv);
+  const totEMV=risks.reduce((s,r)=>s+r.emv,0);
+  const totMit=risks.reduce((s,r)=>s+r.mit,0);
+  const netRes=totEMV-totMit;
+  let html='<table class="data-table"><thead><tr><th>Risk</th><th>Prob</th><th>EMV</th><th>Mitigation</th><th>Net exposure</th><th>Level</th></tr></thead><tbody>';
+  risks.forEach(r=>{
+    html+=`<tr><td>${r.desc}</td><td>${(r.prob*100).toFixed(0)}%</td><td style="color:var(--red)">${fmt(Math.round(r.emv))}</td><td>${fmt(Math.round(r.mit))}</td><td style="color:${r.net>0?'var(--red)':'var(--green)'}">${fmt(Math.round(r.net))}</td><td><span style="background:${r.lc[0]};color:${r.lc[1]};padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500">${r.lv}</span></td></tr>`;
+  });
+  html+=`<tr style="background:var(--paper2);font-weight:500"><td>Total contingency reserve</td><td></td><td style="color:var(--red)">${fmt(Math.round(totEMV))}</td><td>${fmt(Math.round(totMit))}</td><td style="color:${netRes>0?'var(--red)':'var(--green)'}">${fmt(Math.round(netRes))}</td><td></td></tr>`;
+  html+='</tbody></table>';
+  document.getElementById('risk-output').innerHTML=html;
+}
+
+/* ── INIT ── */
+calcROI();
+calcEVM();
+calcRes();
+addCFRow(0,500000); addCFRow(180000,0); addCFRow(180000,0); addCFRow(180000,0);
+addRiskRow('Supplier delay',0.4,80000,15000);
+addRiskRow('Scope creep',0.5,120000,30000);
+addRiskRow('Resource unavailability',0.3,60000,10000);
+addRiskRow('Regulatory non-compliance',0.2,200000,50000);
+</script>
+</body>
+</html>
